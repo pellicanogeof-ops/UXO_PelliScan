@@ -3,7 +3,7 @@ name=UXO_PelliScan
 qgisMinimumVersion=3.34
 qgisMaximumVersion=3.99
 description=Data processing for UXO Clearance & Removal surveys: import pipetracker (TSS) XYZ data, check coil strength and altitude, interpolate, smooth, export maps and charts.
-version=0.12
+version=0.13
 author=Marcelo Pellicano Falleiros
 email=pellicano.geof@gmail.com
 
@@ -19,7 +19,8 @@ homepage=https://github.com/pellicanogeof-ops/UXO_PelliScan
 repository=https://github.com/pellicanogeof-ops/UXO_PelliScan
 tracker=https://github.com/pellicanogeof-ops/UXO_PelliScan/issues
 
-changelog=0.12 - Map export: GeoTIFF with .tfw (+ .prj); fix: "Selected layer only" draws only that layer (was drawing all visible layers); colour bar rewritten: .tif + .tfw (+ .prj) georeferenced beside the layer, optional add to map
+changelog=0.13 - Security scan fixes (Bandit B110): optional steps that cannot run are written to the QGIS log (tab UXO_PelliScan) instead of being silently ignored
+    0.12 - Map export: GeoTIFF with .tfw (+ .prj); fix: "Selected layer only" draws only that layer (was drawing all visible layers); colour bar rewritten: .tif + .tfw (+ .prj) georeferenced beside the layer, optional add to map
     0.11 - Interpolation / smoothing saved as GeoTIFF again (into the folder of the layer's group, option); .xyz layers placed in synced groups renamed (Target_A1 / As-Found + TSS_Altitude -> TA1_AF_TSS_ALT); colour map labels with 2 decimals; "Colour bar (.tiff)" export
     0.10 - "Folder Structure & Naming" rebuilt as "Folder Sync": mirrors a PC folder as layer groups only (no files loaded), preview on top; naming rules removed
     0.9 - Tabs renamed (no numbers); "Import .xyz files..." with automatic separator / header / X-Y-Z columns and CRS choice; multi-line header (Shift+Enter); new "Folder Structure & Naming" tab: mirror a project folder as layer groups, coded names (Target_A1 / As-Found / TSS Altitude -> TA1_AF_TSS_ALT), saves go into the layer's own folder
