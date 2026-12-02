@@ -60,8 +60,6 @@ from qgis.PyQt.QtWidgets import (
     QWidget,
 )
 from qgis.core import (
-    Qgis,
-    QgsMessageLog,
     QgsApplication,
     QgsCategorizedSymbolRenderer,
     QgsColorRampShader,
@@ -122,14 +120,6 @@ except ImportError:  # older QGIS 3.x
 
 from .raster_smooth import gaussian_smooth_file
 
-
-
-def log_skipped(what, exc):
-    """Record an optional step that could not run in the QGIS log
-    (View > Panels > Log Messages, tab "UXO_PelliScan") instead of
-    hiding the error. The plugin carries on without that step."""
-    QgsMessageLog.logMessage("{} skipped: {}".format(what, exc),
-                             "UXO_PelliScan", Qgis.Info)
 
 SETTINGS_KEY = "UXO_PelliScan/"
 
@@ -346,8 +336,8 @@ def set_two_decimal_legend(fn):
         ls = QgsColorRampLegendNodeSettings()
         ls.setNumericFormat(nf)
         fn.setLegendSettings(ls)
-    except Exception as exc:       # older QGIS: item labels are enough
-        log_skipped("Two-decimal legend format (older QGIS)", exc)
+    except Exception:       # older QGIS: item labels are enough
+        pass
 
 
 def style_raster(layer):
@@ -387,8 +377,8 @@ def layer_file_path(layer):
             path = QUrl(path).toLocalFile()
         if path:
             return path
-    except Exception as exc:
-        log_skipped("Reading the file path from the layer source", exc)
+    except Exception:
+        pass
     src = layer.source().split("|")[0]
     if src.startswith("file:"):
         src = QUrl(src).toLocalFile()
@@ -1583,8 +1573,8 @@ class UXO_DPDialog(QDialog):
         layer.selectByIds([fid])
         try:
             self.iface.mapCanvas().flashFeatureIds(layer, [fid])
-        except Exception as exc:
-            log_skipped("Flashing the maximum point on the map", exc)
+        except Exception:
+            pass
         self._log("Max Z '{}': {:.{d}f}  {:.{d}f}  {:.2f}".format(
             layer.name(), pt.x(), pt.y(), val, d=dec))
         MaxZDialog(pt.x(), pt.y(), val, dec, layer.name(), self).exec_()
@@ -2008,8 +1998,8 @@ class UXO_DPDialog(QDialog):
                 style_altitude_raster(layer)
             else:
                 style_raster(layer)
-        except Exception as exc:
-            log_skipped("Re-applying the raster style after saving", exc)
+        except Exception:
+            pass
         self._remember_save_dir(path)
         self._log("Saved raster '{}' -> {}".format(name, path))
         return path
@@ -2266,14 +2256,14 @@ class UXO_DPDialog(QDialog):
         if self.chk_decor.isChecked():
             try:
                 task.addDecorations(self.iface.activeDecorations())
-            except Exception as exc:
-                log_skipped("Adding map decorations to the export", exc)
+            except Exception:
+                pass
         if self.chk_annot.isChecked():
             try:
                 task.addAnnotations(
                     QgsProject.instance().annotationManager().annotations())
-            except Exception as exc:
-                log_skipped("Adding annotations to the export", exc)
+            except Exception:
+                pass
 
         dpi = self.sp_dpi.value()
         world = georef if (self.chk_georef.isChecked() and not is_pdf) \
@@ -2474,8 +2464,8 @@ class UXO_DPDialog(QDialog):
         north.attemptResize(QgsLayoutSize(18, 18))
         try:
             north.setLinkedMap(mp)
-        except Exception as exc:
-            log_skipped("Linking the north arrow to the map", exc)
+        except Exception:
+            pass
 
         scalebar = QgsLayoutItemScaleBar(layout)
         scalebar.setStyle("Single Box")
@@ -2701,5 +2691,5 @@ class UXO_DPDialog(QDialog):
             grid.setAnnotationEnabled(True)
             grid.setAnnotationPrecision(0)
             mp.grids().addGrid(grid)
-        except Exception as exc:
-            log_skipped("Adding the coordinate grid to the chart layout", exc)
+        except Exception:
+            pass
